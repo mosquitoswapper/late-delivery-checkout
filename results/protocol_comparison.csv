@@ -1,0 +1,4 @@
+Protocol,Model,ROC_AUC,PR_AUC,F1,Precision,Recall,Accuracy,Recall_top10
+Full leakage (random split + post-checkout features),XGBoost,0.8606,0.4479,0.4427,0.4059,0.487,0.9168,0.5276
+"Random split, full checkout features",XGBoost,0.8135,0.3256,0.3674,0.3925,0.3453,0.9193,0.4564
+"Temporal split, Checkout + Geo",Logistic Regression,0.7119,0.1463,0.2272,0.1632,0.374,0.8214,0.2637

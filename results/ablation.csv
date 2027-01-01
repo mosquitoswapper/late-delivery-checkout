@@ -1,0 +1,5 @@
+Feature,Validation AUC (Jan to Feb 2018),"Test AUC, temporal split","Test PR-AUC, temporal split","Test AUC, random split","Test PR-AUC, random split"
+Checkout base features,0.6938,0.6973,0.1463,0.7293,0.1731
++ Distance (geospatial),0.7005,0.7071,0.1496,0.74,0.1827
++ Shopping season,0.6509,0.6985,0.1464,0.7731,0.2404
++ Seller and route history (full),0.7117,0.6963,0.1493,0.8027,0.3085

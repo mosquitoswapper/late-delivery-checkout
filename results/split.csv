@@ -1,0 +1,4 @@
+Part,Period,Orders,Late (%)
+Train,Jan 2017 to Dec 2017,43426,5.65
+Validation,Jan 2018 to Feb 2018,13624,9.75
+Test,Mar 2018 to Aug 2018,39153,7.02

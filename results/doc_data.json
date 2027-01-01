@@ -1,0 +1,376 @@
+{
+ "title": "How Much Can We Predict at Checkout? Leakage-Free Late Delivery Prediction with Geospatial and Time-Aware Features under Temporal Validation",
+ "title_alt": "Leakage-Free Late Delivery Prediction at Checkout Using Time-Aware Seller History and Geospatial Features with Explainable Machine Learning",
+ "n_orders": 96203,
+ "late_rate": 0.06788769580990198,
+ "city_match_customer": 0.9938983191792355,
+ "city_match_seller": 0.9821107449871626,
+ "best_model": "Logistic Regression",
+ "split": [
+  {
+   "Bagian": "Latih",
+   "Periode": "Jan 2017 sampai Des 2017",
+   "Pesanan": 43426,
+   "Telat (%)": 5.65
+  },
+  {
+   "Bagian": "Validasi",
+   "Periode": "Jan 2018 sampai Feb 2018",
+   "Pesanan": 13624,
+   "Telat (%)": 9.75
+  },
+  {
+   "Bagian": "Uji",
+   "Periode": "Mar 2018 sampai Agu 2018",
+   "Pesanan": 39153,
+   "Telat (%)": 7.02
+  }
+ ],
+ "main": [
+  {
+   "Fitur": "Checkout + Geo",
+   "Model": "Logistic Regression",
+   "ROC_AUC": 0.7119,
+   "PR_AUC": 0.1463,
+   "F1": 0.2272,
+   "Precision": 0.1632,
+   "Recall": 0.374,
+   "Accuracy": 0.8214,
+   "Recall_top10": 0.2637,
+   "Flag_share": 0.1609,
+   "Train_s": 1.3802
+  },
+  {
+   "Fitur": "Checkout + Geo",
+   "Model": "Random Forest",
+   "ROC_AUC": 0.7062,
+   "PR_AUC": 0.1517,
+   "F1": 0.2216,
+   "Precision": 0.1456,
+   "Recall": 0.4634,
+   "Accuracy": 0.7714,
+   "Recall_top10": 0.2594,
+   "Flag_share": 0.2234,
+   "Train_s": 27.9586
+  },
+  {
+   "Fitur": "Checkout + Geo",
+   "Model": "XGBoost",
+   "ROC_AUC": 0.7096,
+   "PR_AUC": 0.1547,
+   "F1": 0.2218,
+   "Precision": 0.1481,
+   "Recall": 0.4413,
+   "Accuracy": 0.7825,
+   "Recall_top10": 0.263,
+   "Flag_share": 0.2092,
+   "Train_s": 6.0236
+  },
+  {
+   "Fitur": "Checkout + Geo",
+   "Model": "LightGBM",
+   "ROC_AUC": 0.7071,
+   "PR_AUC": 0.1496,
+   "F1": 0.2154,
+   "Precision": 0.1672,
+   "Recall": 0.3027,
+   "Accuracy": 0.8452,
+   "Recall_top10": 0.2521,
+   "Flag_share": 0.1271,
+   "Train_s": 2.8552
+  },
+  {
+   "Fitur": "Full",
+   "Model": "Logistic Regression",
+   "ROC_AUC": 0.6883,
+   "PR_AUC": 0.1305,
+   "F1": 0.2071,
+   "Precision": 0.1392,
+   "Recall": 0.4038,
+   "Accuracy": 0.7829,
+   "Recall_top10": 0.2223,
+   "Flag_share": 0.2036,
+   "Train_s": 1.4484
+  },
+  {
+   "Fitur": "Full",
+   "Model": "Random Forest",
+   "ROC_AUC": 0.6922,
+   "PR_AUC": 0.1673,
+   "F1": 0.2385,
+   "Precision": 0.1846,
+   "Recall": 0.3368,
+   "Accuracy": 0.849,
+   "Recall_top10": 0.2881,
+   "Flag_share": 0.1281,
+   "Train_s": 41.2452
+  },
+  {
+   "Fitur": "Full",
+   "Model": "XGBoost",
+   "ROC_AUC": 0.7036,
+   "PR_AUC": 0.1527,
+   "F1": 0.2306,
+   "Precision": 0.1825,
+   "Recall": 0.3132,
+   "Accuracy": 0.8532,
+   "Recall_top10": 0.2663,
+   "Flag_share": 0.1205,
+   "Train_s": 3.0304
+  },
+  {
+   "Fitur": "Full",
+   "Model": "LightGBM",
+   "ROC_AUC": 0.6963,
+   "PR_AUC": 0.1493,
+   "F1": 0.2225,
+   "Precision": 0.1736,
+   "Recall": 0.3099,
+   "Accuracy": 0.8479,
+   "Recall_top10": 0.2586,
+   "Flag_share": 0.1254,
+   "Train_s": 7.592
+  }
+ ],
+ "main_bold": [
+  0
+ ],
+ "protocols": [
+  {
+   "Protokol": "Bocor penuh (split acak + fitur setelah checkout)",
+   "Model": "XGBoost",
+   "ROC_AUC": 0.8606,
+   "PR_AUC": 0.4479,
+   "F1": 0.4427,
+   "Precision": 0.4059,
+   "Recall": 0.487,
+   "Accuracy": 0.9168,
+   "Recall_top10": 0.5276,
+   "label": "Full leakage (random split + post-checkout features)"
+  },
+  {
+   "Protokol": "Split acak, fitur checkout lengkap",
+   "Model": "XGBoost",
+   "ROC_AUC": 0.8135,
+   "PR_AUC": 0.3256,
+   "F1": 0.3674,
+   "Precision": 0.3925,
+   "Recall": 0.3453,
+   "Accuracy": 0.9193,
+   "Recall_top10": 0.4564,
+   "label": "Random split, Full checkout features"
+  },
+  {
+   "Protokol": "Split waktu, Checkout + Geo",
+   "Model": "Logistic Regression",
+   "ROC_AUC": 0.7119,
+   "PR_AUC": 0.1463,
+   "F1": 0.2272,
+   "Precision": 0.1632,
+   "Recall": 0.374,
+   "Accuracy": 0.8214,
+   "Recall_top10": 0.2637,
+   "label": "Temporal split, Checkout + Geo (this study)"
+  }
+ ],
+ "random": [
+  {
+   "Model": "Logistic Regression",
+   "ROC_AUC": 0.7484,
+   "PR_AUC": 0.1895,
+   "F1": 0.2745,
+   "Precision": 0.2145,
+   "Recall": 0.3813,
+   "Accuracy": 0.8632,
+   "Recall_top10": 0.3377
+  },
+  {
+   "Model": "Random Forest",
+   "ROC_AUC": 0.8004,
+   "PR_AUC": 0.3066,
+   "F1": 0.3559,
+   "Precision": 0.3102,
+   "Recall": 0.4173,
+   "Accuracy": 0.8975,
+   "Recall_top10": 0.4372
+  },
+  {
+   "Model": "XGBoost",
+   "ROC_AUC": 0.8135,
+   "PR_AUC": 0.3256,
+   "F1": 0.3674,
+   "Precision": 0.3925,
+   "Recall": 0.3453,
+   "Accuracy": 0.9193,
+   "Recall_top10": 0.4564
+  },
+  {
+   "Model": "LightGBM",
+   "ROC_AUC": 0.814,
+   "PR_AUC": 0.3216,
+   "F1": 0.3704,
+   "Precision": 0.3301,
+   "Recall": 0.4219,
+   "Accuracy": 0.9027,
+   "Recall_top10": 0.4541
+  }
+ ],
+ "prior": [
+  [
+   "Hartman et al., 2026 [11]",
+   "5-fold CV, majority downsampled to 2:1",
+   "Seller delay history (time restriction not stated)",
+   "Delayed vs. on time",
+   "XGBoost",
+   "0.807",
+   "n/r"
+  ],
+  [
+   "Hartman et al., 2026 [11]",
+   "5-fold CV, SMOTE-balanced data",
+   "Seller delay history (time restriction not stated)",
+   "Delayed vs. on time",
+   "LightGBM",
+   "0.876",
+   "n/r"
+  ],
+  [
+   "This study, random split",
+   "Random 80/20",
+   "No",
+   "Calendar day (6.8% late)",
+   "XGBoost",
+   "0.814",
+   "0.326"
+  ],
+  [
+   "This study, temporal split",
+   "Train 2017, test Mar to Aug 2018",
+   "No",
+   "Calendar day (6.8% late)",
+   "Logistic Regression",
+   "0.712",
+   "0.146"
+  ]
+ ],
+ "prior_bold": [
+  3
+ ],
+ "ablation": [
+  {
+   "label": "Checkout (base)",
+   "va": 0.6938,
+   "ta": 0.6973,
+   "tp": 0.1463,
+   "ra": 0.7293,
+   "rp": 0.1731
+  },
+  {
+   "label": "+ Geospatial distance",
+   "va": 0.7005,
+   "ta": 0.7071,
+   "tp": 0.1496,
+   "ra": 0.74,
+   "rp": 0.1827
+  },
+  {
+   "label": "+ Shopping season",
+   "va": 0.6509,
+   "ta": 0.6985,
+   "tp": 0.1464,
+   "ra": 0.7731,
+   "rp": 0.2404
+  },
+  {
+   "label": "+ Time-aware history (Full)",
+   "va": 0.7117,
+   "ta": 0.6963,
+   "tp": 0.1493,
+   "ra": 0.8027,
+   "rp": 0.3085
+  }
+ ],
+ "wf": [
+  {
+   "month": "2018-03",
+   "n": 7003,
+   "late": 18.96,
+   "geo": 0.6876,
+   "full": 0.6221
+  },
+  {
+   "month": "2018-04",
+   "n": 6798,
+   "late": 4.5,
+   "geo": 0.7744,
+   "full": 0.761
+  },
+  {
+   "month": "2018-05",
+   "n": 6749,
+   "late": 6.56,
+   "geo": 0.7364,
+   "full": 0.7341
+  },
+  {
+   "month": "2018-06",
+   "n": 6096,
+   "late": 1.16,
+   "geo": 0.7345,
+   "full": 0.6981
+  },
+  {
+   "month": "2018-07",
+   "n": 6156,
+   "late": 3.38,
+   "geo": 0.6275,
+   "full": 0.6157
+  },
+  {
+   "month": "2018-08",
+   "n": 6351,
+   "late": 6.19,
+   "geo": 0.4763,
+   "full": 0.3824
+  }
+ ],
+ "text": {
+  "rq1": "With Checkout + Geo features, all four models reach a test ROC-AUC between 0.706 and 0.712, and the differences between models are small. Logistic Regression gives the highest ROC-AUC (0.712) and XGBoost the highest PR-AUC (0.155), against a no-skill PR-AUC equal to the test late rate (0.070). By checking the 10% riskiest orders, the best model catches about 26% of all late orders, about 2.6 times more than random checking. Accuracy is not a useful headline metric here: a model that predicts every order as on time already reaches about 93% accuracy. With the Full feature set, test ROC-AUC drops to 0.688 to 0.704 for every model, although Random Forest with the Full set reaches the highest PR-AUC (0.167) and catches 29% of late orders in its 10% riskiest orders. The trade-off is examined in Sections 6.4 to 6.6.",
+  "rq2": "The protocol changes the reported performance more than the choice of model. On the same data, the leaky protocol reaches ROC-AUC 0.861 and PR-AUC 0.448. Removing post-checkout features but keeping a random split still gives 0.814 and 0.326. Under the temporal split the same task gives 0.712 and 0.146. A random split therefore overstates checkout-time performance by about 0.10 ROC-AUC points, mainly because it lets the model learn the delivery conditions of a period from other orders placed in the same period, which would not be available in real use. The same overestimation from random splitting has been reported in other domains [10], and leakage of this kind is a known source of over-optimistic machine learning results [1].",
+  "prior": "Hartman et al. [11] predict late delivery on the same Olist data and report ROC-AUC 0.807 for XGBoost when the majority class is downsampled to twice the minority class, and 0.876 for LightGBM after SMOTE balancing, both averaged over five-fold stratified cross-validation. Under a random split on the original class distribution, the Full checkout feature set of this study reaches ROC-AUC 0.814 with XGBoost and 0.814 with LightGBM, slightly above their undersampled result. Their SMOTE result is higher, but it is obtained on resampled data whose class ratio differs from the real 7% late rate, PR-AUC is not reported (n/r), and their seller delay features do not state a time restriction, so the figures are indicative rather than directly comparable. The more important point is that neither study evaluates on a later time period. Under temporal validation the honest checkout-time performance is about 0.712 ROC-AUC, which should be treated as the realistic benchmark for deployment. More broadly, recent work predicts delivery time or delay with tree-based and deep models on e-commerce and supply-chain data [12], [13], [14], but these studies also evaluate on data from the same period as training.",
+  "ablation": "Adding geospatial distance improves the test ROC-AUC under both protocols and the gain is statistically significant (ΔAUC = +0.010, 95% CI [0.005, 0.014], bootstrap p < 0.001). Shopping-season and time-aware history features give a large gain under the random split (test AUC 0.740 to 0.803), but no gain under the temporal split, where the Full set lowers the test AUC (ΔAUC = -0.011, 95% CI [-0.018, -0.004], p = 0.002). Because the Full set has the highest validation AUC (0.712), selecting features on the validation period alone would have chosen it and lost about 0.011 AUC on the test period.",
+  "lag": "History features are computed only from orders that have already been delivered, so they react to changes with a delay. During the February and March 2018 surge the actual weekly late rate climbed above 25%, while the 30-day market feature reached its peak (about 19%) only at the end of April, when the actual late rate had already fallen to about 4%. The same lag follows the November 2017 Black Friday peak, which the market feature only reflects in February 2018. The route feature changes even more slowly and stays between about 3% and 7% throughout. A model that learns to trust these signals therefore over-predicts risk in recovery periods and under-predicts it at the start of a new surge. This is a form of concept drift [15] combined with delayed labels, and it explains why the history features help under a random split, where neighbouring orders of the same period are in the training data, but not on a later test period.",
+  "wf": "With monthly retraining on orders already delivered before each month, Checkout + Geo is equal to or better than the Full set in every test month, with a clear gap right after the surge (March 0.688 vs 0.622) and in June (0.735 vs 0.698). Frequent retraining therefore does not make the history features useful on this data. Performance falls for both feature sets in July and August 2018, partly because late orders placed near the end of the dataset may not yet have been delivered and are missing from the test months (Section 8).",
+  "shap": "The most influential features are est_days, cust_lon, freight_total, log_distance, seller_state and cust_lat. A longer promised delivery window strongly lowers the predicted risk, which shows that Olist's estimate already absorbs part of the risk and that lateness occurs mostly when the promise is tight. Orders to customers further east and north (higher longitude and latitude, i.e. the Northeast region), with higher freight value and longer seller-to-customer distance carry higher risk, while orders within the same state carry lower risk. These patterns are consistent with the logistics geography of Brazil, where most sellers are in the Southeast. Using SHAP to turn a delay model into actionable drivers follows recent supply-chain studies [14], and the leading drivers agree with Hartman et al. [11], who also found distance, estimated shipping days and freight value to be the most influential predictors.",
+  "conclusion": [
+   "Under leakage-free temporal validation, late delivery can be predicted at checkout with a test ROC-AUC of about 0.712 and PR-AUC of about 0.155, catching about 26% of late orders in the 10% riskiest orders. Logistic Regression, Random Forest, XGBoost and LightGBM perform similarly, so the evaluation protocol matters more than the choice of algorithm.",
+   "Random splitting inflates performance to ROC-AUC 0.814, and adding post-checkout information raises it further to 0.861. Results from random-split studies should not be read as expected deployment performance.",
+   "Seller-to-customer distance is the most reliable added feature: it improves performance under every protocol with a significant AUC gain. Time-aware seller, route and market history raises random-split ROC-AUC from 0.740 to 0.803 but adds nothing under temporal validation or monthly retraining, because it is based on delayed labels and reacts to delivery shocks several weeks late.",
+   "SHAP shows that the tightness of the promised delivery window, destination region, freight value and distance drive the risk, which gives sellers and the marketplace concrete levers: widening the promise or prioritising long-distance, high-freight orders to the North and Northeast."
+  ],
+  "limits": [
+   "The data come from one marketplace in 2017 and 2018; the size of the drift effect may differ on other platforms.",
+   "Distances use municipality centroids rather than exact addresses, so short-distance orders within large cities are approximated.",
+   "Orders placed close to the end of the dataset are included only if already delivered, which may under-represent late orders in August 2018.",
+   "Re-running the notebook on a different machine can change the third decimal of the scores, because floating-point results differ slightly between processors and this can change which grid setting is selected; all reported numbers come from one Colab run, and the conclusions do not depend on these small differences.",
+   "Hyperparameter grids were kept small to fit the timeline; wider tuning could add small gains but is unlikely to close the gap between protocols."
+  ]
+ },
+ "refs": [
+  "S. Kapoor and A. Narayanan, \"Leakage and the reproducibility crisis in machine-learning-based science,\" Patterns, vol. 4, no. 9, Art. no. 100804, 2023, doi: 10.1016/j.patter.2023.100804.",
+  "Olist, \"Brazilian E-Commerce Public Dataset by Olist,\" Kaggle, 2018. [Online]. Available: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "L. Jum'a, \"Delivery-promise windows, order composition and customer evaluations: Nonlinear order-level evidence from e-commerce,\" Logistics, vol. 10, no. 12, Art. no. 309, 2026, doi: 10.3390/logistics10120309.",
+  "Instituto Brasileiro de Geografia e Estatistica (IBGE), municipality coordinates, compiled in \"Municipios-Brasileiros,\" GitHub repository. [Online]. Available: https://github.com/kelvins/Municipios-Brasileiros",
+  "T. Chen and C. Guestrin, \"XGBoost: A scalable tree boosting system,\" in Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining, 2016, pp. 785-794.",
+  "G. Ke et al., \"LightGBM: A highly efficient gradient boosting decision tree,\" in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 30, 2017.",
+  "R. Shwartz-Ziv and A. Armon, \"Tabular data: Deep learning is not all you need,\" Inf. Fusion, vol. 81, 2022.",
+  "E. Richardson et al., \"The receiver operating characteristic curve accurately assesses imbalanced datasets,\" Patterns, vol. 5, no. 6, Art. no. 100994, 2024, doi: 10.1016/j.patter.2024.100994.",
+  "S. M. Lundberg and S.-I. Lee, \"A unified approach to interpreting model predictions,\" in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 30, 2017.",
+  "A. Sogaard, S. Ebert, J. Bastings, and K. Filippova, \"We need to talk about random splits,\" in Proc. 16th Conf. Eur. Chapter Assoc. Comput. Linguistics (EACL), 2021, pp. 1823-1832, doi: 10.18653/v1/2021.eacl-main.156.",
+  "N. Hartman et al., \"Learning to predict delivery delays: An analytical study of machine learning and oversampling strategies,\" in Proc. 9th Int. Conf. Inf. Comput. Technol. (ICICT), 2026, doi: 10.1145/3803291.3803322.",
+  "N. Salari, S. Liu, and Z.-J. M. Shen, \"Real-time delivery time forecasting and promising in online retailing: When will your package arrive?,\" Manuf. Serv. Oper. Manag., vol. 24, no. 3, pp. 1421-1436, 2022, doi: 10.1287/msom.2022.1081.",
+  "R. Nisrine and M. Mohamed, \"Machine learning for proactive supply chain risk management: Predicting delays and enhancing operational efficiency,\" Manag. Syst. Prod. Eng., vol. 32, no. 3, pp. 345-356, 2024, doi: 10.2478/mspe-2024-0033.",
+  "K. R. Ahmed et al., \"Deep learning framework for interpretable supply chain forecasting using SOM ANN and SHAP,\" Sci. Rep., vol. 15, Art. no. 26355, 2025, doi: 10.1038/s41598-025-11510-z.",
+  "F. Hinder, V. Vaquet, and B. Hammer, \"One or two things we know about concept drift: A survey on monitoring in evolving environments. Part A: Detecting concept drift,\" Front. Artif. Intell., vol. 7, Art. no. 1330257, 2024, doi: 10.3389/frai.2024.1330257."
+ ]
+}

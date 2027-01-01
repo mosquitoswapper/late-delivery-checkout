@@ -1,0 +1,63 @@
+{
+  "n_orders": 96203,
+  "late_rate": 0.06788769580990198,
+  "best_temporal": "Logistic Regression (Checkout + Geo)",
+  "city_match_customer": 0.9938983191792355,
+  "city_match_seller": 0.9821107449871626,
+  "params": {
+    "Checkout + Geo | Logistic Regression": {
+      "C": 0.1
+    },
+    "Checkout + Geo | Random Forest": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 20
+    },
+    "Checkout + Geo | XGBoost": {
+      "n_estimators": 300,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 50,
+      "reg_lambda": 5
+    },
+    "Checkout + Geo | LightGBM": {
+      "n_estimators": 500,
+      "num_leaves": 7,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 400,
+      "reg_lambda": 5
+    },
+    "Full | Logistic Regression": {
+      "C": 0.01
+    },
+    "Full | Random Forest": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 100
+    },
+    "Full | XGBoost": {
+      "n_estimators": 500,
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 20,
+      "reg_lambda": 5
+    },
+    "Full | LightGBM": {
+      "n_estimators": 500,
+      "num_leaves": 7,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 400,
+      "reg_lambda": 5
+    }
+  }
+}
